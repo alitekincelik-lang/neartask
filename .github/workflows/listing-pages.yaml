@@ -267,7 +267,7 @@ jobs:
           <dl class="facts card">${PAY_RATES.map(([a, r]) => `<dt>${a}</dt><dd>${r} an hour</dd>`).join("")}</dl>
           <p class="mute">Source: GOV.UK National Minimum Wage rates. NearTask shows pay on every listing before you apply.</p>
           <h2>How NearTask works</h2>
-          <p>Search by postcode or town and choose how far you want to travel (1 to 25 miles). Apply in one tap, chat with the employer in the app and agree the pay directly. It is free for job seekers and employers, with no commission.</p>
+          <p>Search by postcode or town and choose how far you want to travel (1 to 25 miles). Apply in one tap, chat with the employer in the app and agree the pay directly. It is free to join for job seekers and employers, with no commission.</p>
           <h2>Hiring in ${esc(name)}?</h2>
           <p>Post a shift or job for free and reach local people. No commission, ever. <a href="${SITE}/#/post">Post a free job</a></p>
           <h2>Other cities</h2><p>${others}</p>`;
@@ -290,7 +290,7 @@ jobs:
           const today = londonDate(Date.now());
           const urls = [...STATIC_PAGES.map(([u, pr]) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${pr}</priority></url>`),
             ...pages.map((p) => `  <url><loc>${SITE}${p.path}</loc><lastmod>${p.lastmod}</lastmod><priority>0.7</priority></url>`),
-            ...cityPages.filter((c) => c.count).map((c) => `  <url><loc>${SITE}${c.path}</loc><lastmod>${today}</lastmod><priority>0.6</priority></url>`),
+            ...cityPages.map((c) => `  <url><loc>${SITE}${c.path}</loc><lastmod>${today}</lastmod><priority>${c.count ? "0.6" : "0.4"}</priority></url>`),
             ...cityPages.flatMap((c) => c.catPages).map((c) => `  <url><loc>${SITE}${c.path}</loc><lastmod>${today}</lastmod><priority>0.5</priority></url>`)];
           writeFileSync(join(OUT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`);
           console.log(`${pages.length} listing pages (${pages.filter((p) => p.path.startsWith("/jobs/")).length} jobs, ${pages.filter((p) => p.path.startsWith("/help/")).length} help)`);
