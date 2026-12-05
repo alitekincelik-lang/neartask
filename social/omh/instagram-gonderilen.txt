@@ -1,0 +1,9 @@
+# OMH Instagram (@theoldmanorhousehotel) – paylaşılan konular (Ali Bey elle paylaşır)
+# Biçim: YYYY-MM-DD | konu | kaynak dosya
+# 5 Aralık 2026 ekran görüntüsüne göre Instagram'da zaten olanlar:
+2026-12-05 | sunday-roast | approved/2026-11-29.jpg (Sunday Lunch)
+2026-12-05 | disco | Festive Disco Night (Instagram'da var)
+2026-12-05 | cocktails | Christmas Cocktails (Instagram'da 2 gönderi var)
+2026-12-05 | sunday-roast | Sunday Roast every Sunday (Instagram'da var)
+2026-12-05 | steak | Thursday Steak Night £44 (Instagram'da var)
+2026-12-05 | coffee-cake | Coffee & Cake (Instagram'da var)
