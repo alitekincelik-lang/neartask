@@ -1,5 +1,5 @@
 // Offline support, faster start-up + phone notifications.
-const CACHE = "neartask-v11";
+const CACHE = "neartask-v12";
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./manifest.webmanifest"])).catch(() => {}));
   self.skipWaiting();
@@ -31,16 +31,22 @@ self.addEventListener("fetch", (e) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  // Opening the app: start from the saved copy straight away (no waiting for the network) and fetch the newest
-  // version in the background, so it is used the next time the app opens. Without a saved copy, wait for the network.
+  // Opening the app (the home page, with or without ?utm_... or other tags): start from the saved copy straight away
+  // and fetch the newest version in the background, so it is used the next time the app opens. The saved copy is kept
+  // under one key whatever the tags, so a link with tags (ads, QR codes) never gets an old copy (fixed 7 Dec 2026).
   if (req.mode === "navigate") {
-    const net = fetch(req).then((res) => save(req, res));
-    e.respondWith(
-      caches.match(req).then((r) => r || caches.match("./index.html"))
-        .then((r) => r || net)
-        .catch(() => net)
-    );
-    e.waitUntil(net.catch(() => {}));
+    const home = url.pathname === "/" || url.pathname === "/index.html";
+    if (home) {
+      const net = fetch(req).then((res) => {
+        if (res && res.ok) { const a = res.clone(), b = res.clone(); caches.open(CACHE).then((c) => { c.put("./", a); c.put("./index.html", b); }).catch(() => {}); }
+        return res;
+      });
+      e.respondWith(caches.match("./").then((r) => r || caches.match("./index.html")).then((r) => r || net).catch(() => net));
+      e.waitUntil(net.catch(() => {}));
+      return;
+    }
+    // Other pages (help, city and job pages, employer guide): newest from the network; the saved copy only when offline.
+    e.respondWith(fetch(req).then((res) => save(req, res)).catch(() => caches.match(req).then((r) => r || caches.match("./index.html"))));
     return;
   }
 
