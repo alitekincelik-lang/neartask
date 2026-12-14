@@ -1,0 +1,22 @@
+# Ali Bey'in ilettiği eleman ilanları – NearTask mesaj kuyruğu
+# Ali Bey 14 Aralık 2026'da ekran görüntüleriyle iletti ve "2" ile onayladı:
+# bu işletmelere NearTask hesabından aşağıdaki Türkçe metinle bir kez ulaşılacak.
+# Bölge şartı (Bristol/Keynsham/Bath) bu listedeki kayıtlar için GEÇERLİ DEĞİL.
+# Biçim: no | durum (bekliyor / gönderildi / ulaşılamadı) | kim | nerede gördük | metin
+#
+# Yol (sırayla): 1) İşletmenin Instagram hesabı kesin bulunursa @neartask.co.uk'tan DM.
+# 2) Olmazsa NearTask Facebook sayfası adına ilanın altına yorum (grup sayfa yorumuna izin veriyorsa).
+# 3) İkisi de olmazsa "ulaşılamadı" yaz ve Ali Bey'e tek satır bildir.
+#
+# METİN-A (işverenler):
+# Merhaba, ilanınızı gördük. Eleman ilanınızı NearTask'a ücretsiz verebilirsiniz. İlan 2 dakikada çıkıyor ve çevrenizdeki iş arayanlara hemen bildirim gidiyor. Komisyon yok. neartask.co.uk – App Store ve Google Play'de "NearTask".
+# – The NearTask Team
+#
+# METİN-B (ustalar/hizmet firmaları):
+# Merhaba, NearTask'ta ustalar ve teknik servisler ücretsiz profil açıp çevresindeki restoran ve işletmelerden iş alabiliyor. Komisyon yok. neartask.co.uk – App Store ve Google Play'de "NearTask".
+# – The NearTask Team
+
+1 | bekliyor | Vilenza Hotel (Facebook sayfası) – handyman arıyor, WhatsApp 07878867510 | FB grubu "Ingiltere eleman ilanlari", 2 gönderi (8-9 Ara 2026), yorumlar kapalı | METİN-A
+2 | bekliyor | Yasin Kahraman – Fish & Chips/Pizza, Aberdare CF44, müdür (usta) arıyor | FB grubu "İNGİLTERE İŞ İLANLARI" (11 Ara 2026) | METİN-A
+3 | bekliyor | Ayda Göktürk Çetinkaya (Pera Style) – Hackney, Mare Street restoranı, garson arıyor | FB grubu "İngiltere'de is ve eleman ilanları" (12 Ara 2026) | METİN-A
+4 | bekliyor | Havax Ventilation (Fatih) – ticari mutfak havalandırma firması | FB grubu "Ingiltere eleman ilanlari" (12 Ara 2026) | METİN-B
